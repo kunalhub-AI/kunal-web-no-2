@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, ArrowRight } from 'lucide-react';
 import { useSound } from '../../context/SoundContext';
+import { assetUrl } from '../../lib/api';
 
 interface CinematicIntroProps {
   onComplete: () => void;
@@ -151,7 +152,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) =>
         >
           <video
             ref={videoRef}
-            src="/videos/intro.mp4"
+            src={assetUrl('/videos/intro.mp4')}
             playsInline
             muted
             preload="auto"

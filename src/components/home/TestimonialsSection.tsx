@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSound } from '../../context/SoundContext';
+import { assetUrl } from '../../lib/api';
 
 const TESTIMONIALS = [
   {
@@ -103,7 +104,7 @@ export const TestimonialsSection: React.FC = () => {
             >
               <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[420px]">
                 <img
-                  src={current.image}
+                  src={assetUrl(current.image)}
                   alt={current.project}
                   className="w-full h-full object-cover"
                 />

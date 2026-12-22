@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Maximize2, ArrowUpRight, X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import { apiRequest, formatCurrency } from '../../lib/api';
+import { apiRequest, formatCurrency, assetUrl } from '../../lib/api';
 import type { Project } from '../../types';
 import { TiltCard } from '../ui/TiltCard';
 import { useSound } from '../../context/SoundContext';
@@ -143,7 +143,7 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
                     className="group cursor-pointer h-[410px] rounded-3xl bg-[#14101A] border border-white/10 hover:border-[#C9A96E]/45 transition-all"
                   >
                     <img
-                      src={proj.images[0] || '/images/hero-villa.jpg'}
+                      src={assetUrl(proj.images[0] || '/images/hero-villa.jpg')}
                       alt={proj.title}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -214,7 +214,7 @@ export const FeaturedProjectsSection: React.FC<FeaturedProjectsSectionProps> = (
               {/* Image Carousel */}
               <div className="relative h-72 sm:h-96 bg-black">
                 <img
-                  src={selected.images[slideIdx] || selected.images[0] || '/images/hero-villa.jpg'}
+                  src={assetUrl(selected.images[slideIdx] || selected.images[0] || '/images/hero-villa.jpg')}
                   alt={selected.title}
                   className="w-full h-full object-cover"
                 />

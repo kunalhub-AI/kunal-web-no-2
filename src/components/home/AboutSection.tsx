@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, Globe2, ShieldCheck, Layers } from 'lucide-react';
+import { assetUrl } from '../../lib/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -142,7 +143,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="relative rounded-[2rem] overflow-hidden shadow-[0_32px_70px_-24px_rgba(20,17,24,0.4)] border border-[#141118]/10">
               <img
-                src="/images/studio-atelier.jpg"
+                src={assetUrl('/images/studio-atelier.jpg')}
                 alt="Aurelia architectural material atelier with travertine, brass, and models"
                 loading="lazy"
                 className="w-full h-[460px] object-cover"

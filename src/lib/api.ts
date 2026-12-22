@@ -80,6 +80,16 @@ export function formatCurrency(value: number, compact = false): string {
   }).format(value);
 }
 
+export function assetUrl(path: string): string {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:|mailto:|tel:)/i.test(path)) return path;
+  if (path.startsWith('/api/') || path.startsWith('/uploads/')) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return `${normalizedBase}${cleanPath}`;
+}
+
 export function slugifyCategory(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }

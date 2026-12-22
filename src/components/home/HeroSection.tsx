@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Calendar, Sparkles, Building2 } from 'lucide-react';
 import { MagneticButton } from '../ui/MagneticButton';
 import { useSound } from '../../context/SoundContext';
+import { assetUrl } from '../../lib/api';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,7 +48,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookConsultation }) 
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           ref={bgImgRef}
-          src="/images/hero-villa.jpg"
+          src={assetUrl('/images/hero-villa.jpg')}
           alt="Cantilevered travertine luxury architectural villa at twilight"
           className="w-full h-full object-cover scale-105 opacity-75 will-change-transform"
         />

@@ -14,7 +14,7 @@ import {
   HelpCircle,
   Keyboard,
 } from 'lucide-react';
-import { apiRequest, formatCurrency } from '../../lib/api';
+import { apiRequest, formatCurrency, assetUrl } from '../../lib/api';
 import type {
   Project,
   Lead,
@@ -320,7 +320,7 @@ export const WorkspaceModulesView: React.FC<WorkspaceModulesViewProps> = ({
             <div key={p.id} className="dashboard-card rounded-2xl overflow-hidden flex flex-col">
               <div className="relative h-44">
                 <img
-                  src={p.images[0] || '/images/interior-living.jpg'}
+                  src={assetUrl(p.images[0] || '/images/interior-living.jpg')}
                   alt={p.title}
                   className="w-full h-full object-cover"
                 />

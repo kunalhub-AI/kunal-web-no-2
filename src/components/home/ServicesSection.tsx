@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { TiltCard } from '../ui/TiltCard';
 import { useSound } from '../../context/SoundContext';
+import { assetUrl } from '../../lib/api';
 
 interface ServiceItem {
   id: string;
@@ -200,7 +201,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   {/* High-res photography with smooth zoom */}
                   <div className="relative h-56 overflow-hidden">
                     <img
-                      src={service.image}
+                      src={assetUrl(service.image)}
                       alt={service.title}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -270,7 +271,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             >
               <div className="relative h-56">
                 <img
-                  src={activeService.image}
+                  src={assetUrl(activeService.image)}
                   alt={activeService.title}
                   className="w-full h-full object-cover"
                 />

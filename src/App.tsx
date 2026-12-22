@@ -100,8 +100,10 @@ const AnimatedRoutes: React.FC = () => {
 };
 
 export function App() {
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const routerBase = rawBase === '/' ? '/' : rawBase.replace(/\/+$/, '');
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase}>
       <SoundProvider>
         <ToastProvider>
           <AuthProvider>

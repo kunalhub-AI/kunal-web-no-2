@@ -19,7 +19,7 @@ import {
 } from '../marketplace/AdvancedPropertySearch';
 import { PropertyCard3D } from '../marketplace/PropertyCard3D';
 import { CATEGORY_GROUPS, ALL_CATEGORIES, BUILDERS, AGENTS, FAQS } from '../../data/marketplaceCatalog';
-import { apiRequest } from '../../lib/api';
+import { apiRequest, assetUrl } from '../../lib/api';
 import { useMarketplace } from '../../context/MarketplaceContext';
 import type { Property } from '../../types';
 
@@ -126,7 +126,7 @@ export const MarketplaceHomeShowcase: React.FC = () => {
                   className="group relative rounded-2xl overflow-hidden h-36 border border-white/10 hover:border-[#C9A96E]/60 transition-all flex items-end p-4"
                 >
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.name}
                     loading="lazy"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
@@ -266,7 +266,7 @@ export const MarketplaceHomeShowcase: React.FC = () => {
             <div className="grid sm:grid-cols-3 gap-3.5">
               {BUILDERS.map((b) => (
                 <div key={b.name} className="rounded-2xl overflow-hidden bg-black/35 border border-white/[0.07]">
-                  <img src={b.image} alt={b.name} className="h-24 w-full object-cover" />
+                  <img src={assetUrl(b.image)} alt={b.name} className="h-24 w-full object-cover" />
                   <div className="p-3.5 space-y-1">
                     <p className="text-xs font-semibold text-white">{b.name}</p>
                     <p className="text-[10px] text-[#E2C792]">{b.delivered} • {b.experience}</p>

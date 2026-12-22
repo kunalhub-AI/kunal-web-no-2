@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { useSound } from '../../context/SoundContext';
 import { BrandLogo } from '../ui/BrandLogo';
+import { assetUrl } from '../../lib/api';
 
 export const DashboardAuthGate: React.FC = () => {
   const { login, register } = useAuth();
@@ -62,7 +63,7 @@ export const DashboardAuthGate: React.FC = () => {
         {/* Left Visual Architectural Showcase */}
         <div className="hidden md:flex md:col-span-5 relative flex-col justify-between p-8 overflow-hidden">
           <img
-            src="/images/property-villa-1.jpg"
+            src={assetUrl('/images/property-villa-1.jpg')}
             alt="Luxury estate architecture"
             className="absolute inset-0 w-full h-full object-cover opacity-55"
           />

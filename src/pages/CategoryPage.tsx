@@ -5,7 +5,7 @@ import { Navbar } from '../components/home/Navbar';
 import { PropertyCard3D } from '../components/marketplace/PropertyCard3D';
 import { FloatingCompareDock } from '../components/marketplace/FloatingCompareDock';
 import { ALL_CATEGORIES, CATEGORY_GROUPS } from '../data/marketplaceCatalog';
-import { apiRequest } from '../lib/api';
+import { apiRequest, assetUrl } from '../lib/api';
 import type { Property } from '../types';
 
 export const CategoryPage: React.FC = () => {
@@ -43,7 +43,7 @@ export const CategoryPage: React.FC = () => {
         {/* Category Editorial Hero Banner */}
         <div className="relative rounded-[2rem] overflow-hidden border border-[#C9A96E]/30 min-h-[280px] flex items-end p-7 sm:p-10">
           <img
-            src={category.heroImage}
+            src={assetUrl(category.heroImage)}
             alt={category.name}
             className="absolute inset-0 w-full h-full object-cover opacity-55"
           />

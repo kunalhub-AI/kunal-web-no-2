@@ -15,7 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Property } from '../../types';
-import { formatCurrency } from '../../lib/api';
+import { formatCurrency, assetUrl } from '../../lib/api';
 
 interface PropertyDetailModalProps {
   property: Property;
@@ -33,7 +33,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
   const [imgIdx, setImgIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const images = property.images.length > 0 ? property.images : ['/images/property-villa-1.jpg'];
+  const images = property.images.length > 0 ? property.images : [assetUrl('/images/property-villa-1.jpg')];
 
   const copyId = () => {
     navigator.clipboard?.writeText(property.code).catch(() => {});
@@ -55,7 +55,7 @@ export const PropertyDetailModal: React.FC<PropertyDetailModalProps> = ({
         {/* Interactive Image Gallery */}
         <div className="relative h-72 sm:h-96 bg-black">
           <img
-            src={images[imgIdx]}
+            src={assetUrl(images[imgIdx])}
             alt={property.title}
             className="w-full h-full object-cover"
           />

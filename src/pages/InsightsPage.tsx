@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Building2, Award, HelpCircle, ChevronDown, MessageCircle } from 'lucide-react';
 import { Navbar } from '../components/home/Navbar';
 import { INSIGHTS_ARTICLES, BUILDERS, AGENTS, FAQS } from '../data/marketplaceCatalog';
+import { assetUrl } from '../lib/api';
 
 export const InsightsPage: React.FC = () => {
   const [selectedArticle, setSelectedArticle] = useState(INSIGHTS_ARTICLES[0]);
@@ -41,7 +42,7 @@ export const InsightsPage: React.FC = () => {
                       : 'bg-[#101224] border-white/10 hover:border-white/25'
                   }`}
                 >
-                  <img src={art.image} alt={art.title} className="w-20 h-20 rounded-xl object-cover shrink-0" />
+                  <img src={assetUrl(art.image)} alt={art.title} className="w-20 h-20 rounded-xl object-cover shrink-0" />
                   <div className="min-w-0">
                     <p className="text-[10px] uppercase tracking-wider text-[#E2C792]">{art.category} • {art.readTime}</p>
                     <p className="text-sm font-semibold text-white mt-1 line-clamp-2">{art.title}</p>
@@ -51,7 +52,7 @@ export const InsightsPage: React.FC = () => {
             </div>
 
             <article className="lg:col-span-7 dashboard-card rounded-3xl overflow-hidden">
-              <img src={selectedArticle.image} alt={selectedArticle.title} className="h-64 w-full object-cover" />
+              <img src={assetUrl(selectedArticle.image)} alt={selectedArticle.title} className="h-64 w-full object-cover" />
               <div className="p-7 space-y-4">
                 <p className="text-xs uppercase tracking-widest text-[#E2C792]">
                   {selectedArticle.category} • {selectedArticle.date} • {selectedArticle.readTime}
@@ -77,7 +78,7 @@ export const InsightsPage: React.FC = () => {
           <div className="grid md:grid-cols-3 gap-6">
             {BUILDERS.map((b) => (
               <div key={b.name} className="dashboard-card rounded-3xl overflow-hidden">
-                <img src={b.image} alt={b.name} className="h-44 w-full object-cover" />
+                <img src={assetUrl(b.image)} alt={b.name} className="h-44 w-full object-cover" />
                 <div className="p-6 space-y-2">
                   <div className="flex items-center justify-between">
                     <h3 className="font-serif-editorial text-2xl text-white">{b.name}</h3>
