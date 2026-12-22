@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian: #09070B;
+    --charcoal: #131016;
+    --plum-surface: #16101E;
+    --plum-card: #1A1224;
+    --beige-sand: #F2ECE2;
+    --beige-warm: #E7DDD0;
+    --alabaster: #FAF6F0;
+    --champagne: #C9A96E;
+    --champagne-light: #E2C792;
+    --amethyst: #9333EA;
+    --amethyst-bright: #A855F7;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #09070B;
+    color: #FAF6F0;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #09070B;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Luxury glassmorphism & surfaces */
+.glass-dark {
+  background: rgba(18, 13, 24, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-champagne {
+  background: linear-gradient(135deg, rgba(201, 169, 110, 0.14), rgba(18, 13, 24, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 169, 110, 0.28);
+}
+
+.glass-beige {
+  background: rgba(250, 246, 240, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(18, 15, 20, 0.08);
+}
+
+.dashboard-card {
+  background: linear-gradient(180deg, rgba(28, 18, 39, 0.92) 0%, rgba(18, 12, 26, 0.96) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.16);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dashboard-card:hover {
+  border-color: rgba(168, 85, 247, 0.36);
+  box-shadow: 0 24px 50px -20px rgba(147, 51, 234, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F6E6C2 0%, #C9A96E 48%, #E7CE9B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-amethyst-gold {
+  background: linear-gradient(135deg, #FAF6F0 0%, #D9B7FF 52%, #E2C792 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #D8BA82 0%, #B79253 100%);
+  color: #0B090D;
+  box-shadow: 0 10px 30px -10px rgba(201, 169, 110, 0.55);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 16px 38px -10px rgba(201, 169, 110, 0.72);
+}
+
+.btn-amethyst {
+  background: linear-gradient(135deg, #A855F7 0%, #7E22CE 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 26px -8px rgba(168, 85, 247, 0.6);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+
+.btn-amethyst:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 32px -8px rgba(168, 85, 247, 0.78);
+}
+
+/* Perspective 3D utility */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B080E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+/* Ambient architectural light shimmer */
+@keyframes goldSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-gold-sweep {
+  animation: goldSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
